@@ -44,6 +44,8 @@ Vise updates itself when a new version is out.
 
 ## FFmpeg built for Vise
 
+**AV1 transcodes take 10–15% less time, and the AV1 encoder writes byte-for-byte the same output as before.** The speed comes from how FFmpeg is built, not from lower quality. (The one AV1 transcode with CPU denoise is 3.7% slower; see below.)
+
 Vise encodes with its own build of FFmpeg 9.0.2: compiled with clang, with profile-guided and link-time optimisation trained on real Vise jobs, and only the parts Vise uses. ffprobe is built in, so it is one file.
 
 Compared with the public build Vise shipped before, on the same PC:
