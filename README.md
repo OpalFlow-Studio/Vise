@@ -42,13 +42,37 @@ winget install OpalFlowStudio.Vise
 
 Vise updates itself when a new version is out.
 
+## FFmpeg built for Vise
+
+Vise encodes with its own build of FFmpeg 9.0.2: compiled with clang, with profile-guided and link-time optimisation trained on real Vise jobs, and only the parts Vise uses. ffprobe is built in, so it is one file.
+
+Compared with the public build Vise shipped before, on the same PC:
+
+| | Before | Vise build | Change |
+|---|---:|---:|---:|
+| Size on disk | 264 MB, 2 files | 77 MB, 1 file | −71% |
+| Start-up | 22 ms | 12 ms | −45% |
+| Reading the details of 68 files | 2.10 s | 1.36 s | −35% |
+| 15 whole transcodes, total time | | | −8.9% |
+| 1080p H.264 to AV1 | 113.8 s | 97.1 s | −14.6% |
+| 15-minute short film to AV1 | 458.6 s | 387.8 s | −15.4% |
+| AAC encode, 10 min | 8.49 s | 6.93 s | −18.4% |
+
+**Where it is slower:** CPU denoise (nlmeans) +4.6%, so a transcode with denoise takes 3.7% longer; CPU tone mapping +4.5%, libvmaf +2.2%, dav1d decode +1.5%. HEVC with x265 is 4.4% slower because this build carries the x265 4.2 release instead of the unreleased code the old one had.
+
+**Same results:** all 546 file-detail outputs match the old build exactly (42 files, 13 commands); 12 of the 15 finished files are identical byte for byte, and the rest differ by under 0.06 VMAF.
+
+**Local files only:** network protocols are left out (44 → 2), so this FFmpeg can read and write files and pipes on your computer but cannot open an address or stream.
+
+Measured 2026-11-16 on a Ryzen 7 5700X, 32 GB, GeForce RTX 5060, Windows 11; same files, the two builds taking turns to go first; single jobs run 5 times, whole transcodes mostly 3 times, median shown. Full results, the patches and the build: [opalflow.studio/vise/ffmpeg](https://opalflow.studio/vise/ffmpeg) (the website has the latest numbers). Source pack: [vise-ffmpeg-9.0.2-r5-windows-x64-source.tar](https://downloads.opalflow.studio/sources/ffmpeg/vise-ffmpeg-9.0.2-r5-windows-x64-source.tar). FFmpeg is made by volunteers; if Vise is useful to you, consider [donating to FFmpeg](https://ffmpeg.org/donations.html).
+
 ## Free and Pro
 
 The **Community edition** is free: it converts, compresses and makes subtitles on your computer with no watermark and no time limit. **Pro** adds the more accurate speech model, up to 16 segments at once and more. See [pricing](https://opalflow.studio/vise/pricing).
 
 ## Problems and ideas
 
-Use **反馈 / Feedback** inside Vise, or the [feedback form](https://opalflow.studio/vise/feedback) on the website. Vise is made by one person; every report is read.
+Use **Feedback** inside Vise, or the [feedback form](https://opalflow.studio/vise/feedback) on the website. Vise is made by one person; every report is read.
 
 ## About this repository
 
