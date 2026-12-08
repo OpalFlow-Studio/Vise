@@ -66,7 +66,9 @@ Compared with the public build Vise shipped before, on the same PC:
 
 **Local files only:** network protocols are left out (44 → 2), so this FFmpeg can read and write files and pipes on your computer but cannot open an address or stream.
 
-Measured 2026-11-16 on a Ryzen 7 5700X, 32 GB, GeForce RTX 5060, Windows 11; same files, the two builds taking turns to go first; single jobs run 5 times, whole transcodes mostly 3 times, median shown. Full results, the patches and the build: [opalflow.studio/vise/ffmpeg](https://opalflow.studio/vise/ffmpeg) (the website has the latest numbers). Source pack: [vise-ffmpeg-9.0.2-r5-windows-x64-source.tar](https://downloads.opalflow.studio/sources/ffmpeg/vise-ffmpeg-9.0.2-r5-windows-x64-source.tar). FFmpeg is made by volunteers; if Vise is useful to you, consider [donating to FFmpeg](https://ffmpeg.org/donations.html).
+Measured 2026-11-16 on a Ryzen 7 5700X, 32 GB, GeForce RTX 5060, Windows 11; same files, the two builds taking turns to go first; single jobs run 5 times, whole transcodes mostly 3 times, median shown. Full results, the patches and the build: [opalflow.studio/vise/ffmpeg](https://opalflow.studio/vise/ffmpeg) (the website has the latest numbers). Source pack: [vise-ffmpeg-9.0.2-r5-windows-x64-source.tar](https://downloads.opalflow.studio/sources/ffmpeg/vise-ffmpeg-9.0.2-r5-windows-x64-source.tar).
+
+> Vise is built on FFmpeg, and FFmpeg is made by volunteers. If Vise is useful to you, please consider [donating to FFmpeg](https://ffmpeg.org/donations.html).
 
 ## Free and Pro
 
